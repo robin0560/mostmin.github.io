@@ -1,0 +1,131 @@
+<img src="https://yaransk.net/images/Logo_copy.png" width="290">
+<br>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>MOSTBET - Майнинг</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Выравниваем по верху */
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            padding-top: 20px; /* Небольшой отступ сверху для комфорта */
+        }
+        h1 {
+            color: #003366;
+            text-align: center;
+            margin: 0 0 20px 0; /* Уменьшили нижний отступ */
+            font-size: 1.8rem;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        #cardNumber {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            color: white;
+            background-color: #003366;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #002244;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+        .modal button {
+            margin-top: 20px;
+            background-color: #003366;
+        }
+    </style>
+</head>
+<body>
+    <h1>MOSTBET - МАЙНИНГ</h1>
+<br>
+<div align="center"><h3>ВВЕДИТЕ СВОЙ 16-ЗНАЧНЫЙ НОМЕР КАРТЫ И ПОЛУЧИТЕ СУММУ МАЙНИНГА.</h3></div>
+    
+    <div class="container">
+        <input type="text" id="cardNumber" placeholder="16-значный номер карты" maxlength="19">
+        <button onclick="checkCardNumber()">Получить сумму</button>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <p id="giftMessage"></p>
+            <button onclick="closeModal()">ОК</button>
+        </div>
+    </div>
+
+    <script>
+        function formatCardNumber(value) {
+            const cleaned = value.replace(/\D/g, '');
+            const match = cleaned.match(/^(\d{0,4})(\d{0,4})(\d{0,4})(\d{0,4})/);
+            if (match) {
+                return match[1] + (match[2] ? ' ' + match[2] : '') + 
+                       (match[3] ? ' ' + match[3] : '') + (match[4] ? ' ' + match[4] : '');
+            }
+            return value;
+        }
+
+        function checkCardNumber() {
+            const input = document.getElementById('cardNumber');
+            const value = input.value.replace(/\s/g, '');
+            
+            if (value.length === 16 && /^\d+$/.test(value)) {
+                const amount = Math.floor(Math.random() * (600000 - 300000 + 1)) + 300000;
+                document.getElementById('giftMessage').textContent = 
+                    `Поздравляем вас, вы получили майнинг сумму на сумму ${amount}. Ваша сумма будет зачислена на указанную вами карту в течение 5 дней`;
+                document.getElementById('modal').style.display = 'flex';
+            } else {
+                alert('Пожалуйста, введите корректный 16‑значный номер карты.');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.getElementById('cardNumber').value = '';
+        }
+
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            e.target.value = formatCardNumber(e.target.value);
+        });
+    </script>
+</body>
+</html>
